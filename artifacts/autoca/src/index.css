@@ -66,7 +66,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* LIGHT MODE */
+/* LIGHT ROYAL MODE */
 :root {
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
@@ -76,55 +76,81 @@
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
   --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --elevate-2: rgba(0,0,0, .07);
 
-  --background: 38 33% 97%; /* cream-ivory #F8F6F0 */
-  --foreground: 240 60% 10%; /* deep navy #0A0F2C */
-  --border: 240 20% 88%;
+  /* Page background — soft pearl white with a warm tone */
+  --background: 220 25% 97%;
+  /* Main text — rich royal navy */
+  --foreground: 218 65% 14%;
+  /* Borders — light silver-blue */
+  --border: 220 18% 88%;
+
+  /* Cards — pure white with elevation */
   --card: 0 0% 100%;
-  --card-foreground: 240 60% 10%;
-  --card-border: 43 74% 40%; /* gold border, subtle */
-  --sidebar: 240 60% 10%; /* deep navy */
-  --sidebar-foreground: 43 65% 85%; /* light gold */
-  --sidebar-border: 240 50% 20%;
-  --sidebar-primary: 43 74% 47%; /* royal gold #C9A227 */
-  --sidebar-primary-foreground: 240 60% 10%;
-  --sidebar-accent: 240 50% 20%;
-  --sidebar-accent-foreground: 43 65% 85%;
-  --sidebar-ring: 43 74% 47%;
+  --card-foreground: 218 65% 14%;
+  --card-border: 220 18% 90%;
+
+  /* Sidebar — dignified royal navy (lighter than pitch black) */
+  --sidebar: 218 58% 20%;
+  --sidebar-foreground: 43 55% 88%;
+  --sidebar-border: 218 50% 28%;
+  --sidebar-primary: 43 80% 45%;
+  --sidebar-primary-foreground: 218 65% 10%;
+  --sidebar-accent: 218 52% 28%;
+  --sidebar-accent-foreground: 43 60% 90%;
+  --sidebar-ring: 43 80% 45%;
+
+  /* Popovers */
   --popover: 0 0% 100%;
-  --popover-foreground: 240 60% 10%;
-  --popover-border: 43 74% 80%;
-  --primary: 43 74% 47%; /* royal gold */
-  --primary-foreground: 240 60% 10%;
-  --secondary: 271 100% 25%; /* royal purple #4B0082 */
+  --popover-foreground: 218 65% 14%;
+  --popover-border: 220 18% 88%;
+
+  /* Primary — rich royal gold (works beautifully on white) */
+  --primary: 43 80% 42%;
+  --primary-foreground: 218 65% 10%;
+
+  /* Secondary — royal indigo-purple */
+  --secondary: 248 60% 50%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 38 20% 93%;
-  --muted-foreground: 240 20% 45%;
-  --accent: 271 100% 25%;
+
+  /* Muted — very light blue-grey */
+  --muted: 220 20% 94%;
+  --muted-foreground: 220 15% 48%;
+
+  /* Accent — royal purple */
+  --accent: 265 65% 50%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
+
+  /* Destructive */
+  --destructive: 0 78% 56%;
   --destructive-foreground: 0 0% 100%;
-  --input: 240 20% 88%;
-  --ring: 43 74% 47%;
-  --chart-1: 43 74% 47%; /* gold */
-  --chart-2: 271 100% 25%; /* purple */
-  --chart-3: 240 60% 30%; /* navy */
-  --chart-4: 142 71% 45%; /* emerald for gains */
-  --chart-5: 0 84% 60%; /* red for losses */
+
+  /* Input / ring */
+  --input: 220 18% 88%;
+  --ring: 43 80% 42%;
+
+  /* Charts */
+  --chart-1: 43 80% 42%;   /* royal gold */
+  --chart-2: 248 60% 50%;  /* royal indigo */
+  --chart-3: 218 58% 35%;  /* navy blue */
+  --chart-4: 152 60% 42%;  /* emerald (gains) */
+  --chart-5: 0 78% 56%;    /* crimson (losses) */
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
-  --radius: .5rem; /* 8px */
-  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00); /*replace with H S L */
-  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00); /*replace with H S L */
-  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --radius: .5rem;
+
+  /* Real shadows for depth on white backgrounds */
+  --shadow-2xs: 0px 1px 2px 0px rgba(16, 30, 60, 0.05);
+  --shadow-xs:  0px 1px 3px 0px rgba(16, 30, 60, 0.07);
+  --shadow-sm:  0px 1px 3px 0px rgba(16, 30, 60, 0.07), 0px 1px 2px -1px rgba(16, 30, 60, 0.05);
+  --shadow:     0px 2px 6px 0px rgba(16, 30, 60, 0.08), 0px 1px 3px -1px rgba(16, 30, 60, 0.06);
+  --shadow-md:  0px 4px 10px 0px rgba(16, 30, 60, 0.09), 0px 2px 4px -1px rgba(16, 30, 60, 0.06);
+  --shadow-lg:  0px 8px 20px 0px rgba(16, 30, 60, 0.10), 0px 4px 6px -2px rgba(16, 30, 60, 0.06);
+  --shadow-xl:  0px 16px 32px 0px rgba(16, 30, 60, 0.12), 0px 8px 10px -4px rgba(16, 30, 60, 0.07);
+  --shadow-2xl: 0px 24px 48px 0px rgba(16, 30, 60, 0.14);
+
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -163,56 +189,54 @@
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
 
-  --opaque-button-border-intensity: 9;  /* In terms of percentages */
-
-  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --opaque-button-border-intensity: 9;
   --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
+  --elevate-2: rgba(255,255,255, .08);
 
-  --background: 240 60% 7%; /* very deep navy */
-  --foreground: 43 65% 90%; /* light gold-ivory */
-  --border: 240 40% 22%;
-  --card: 240 55% 12%;
-  --card-foreground: 43 65% 90%;
-  --card-border: 43 50% 30%;
-  --sidebar: 240 60% 5%;
-  --sidebar-foreground: 43 65% 85%;
-  --sidebar-border: 240 50% 15%;
-  --sidebar-primary: 43 74% 47%;
-  --sidebar-primary-foreground: 240 60% 5%;
-  --sidebar-accent: 240 55% 18%;
-  --sidebar-accent-foreground: 43 65% 85%;
-  --sidebar-ring: 43 74% 47%;
-  --popover: 240 55% 12%;
-  --popover-foreground: 43 65% 90%;
-  --popover-border: 43 50% 30%;
-  --primary: 43 74% 47%;
-  --primary-foreground: 240 60% 7%;
-  --secondary: 271 100% 35%;
+  /* Dark — refined royal navy, not pitch black */
+  --background: 218 55% 11%;
+  --foreground: 210 30% 92%;
+  --border: 218 40% 22%;
+  --card: 218 52% 15%;
+  --card-foreground: 210 30% 92%;
+  --card-border: 218 40% 24%;
+  --sidebar: 218 60% 8%;
+  --sidebar-foreground: 43 55% 85%;
+  --sidebar-border: 218 50% 16%;
+  --sidebar-primary: 43 80% 50%;
+  --sidebar-primary-foreground: 218 65% 8%;
+  --sidebar-accent: 218 52% 20%;
+  --sidebar-accent-foreground: 43 55% 85%;
+  --sidebar-ring: 43 80% 50%;
+  --popover: 218 52% 15%;
+  --popover-foreground: 210 30% 92%;
+  --popover-border: 218 40% 24%;
+  --primary: 43 80% 50%;
+  --primary-foreground: 218 65% 8%;
+  --secondary: 248 55% 60%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 240 50% 18%;
-  --muted-foreground: 240 20% 65%;
-  --accent: 271 100% 35%;
+  --muted: 218 45% 20%;
+  --muted-foreground: 218 20% 62%;
+  --accent: 265 60% 58%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
+  --destructive: 0 75% 58%;
   --destructive-foreground: 0 0% 100%;
-  --input: 240 40% 22%;
-  --ring: 43 74% 47%;
-  --chart-1: 43 74% 55%;
-  --chart-2: 271 80% 60%;
-  --chart-3: 210 80% 60%;
-  --chart-4: 142 71% 50%;
-  --chart-5: 0 84% 65%;
+  --input: 218 40% 22%;
+  --ring: 43 80% 50%;
+  --chart-1: 43 80% 55%;
+  --chart-2: 248 60% 65%;
+  --chart-3: 210 70% 60%;
+  --chart-4: 152 60% 50%;
+  --chart-5: 0 75% 62%;
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
-
+  --shadow-2xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+  --shadow-xs:  0px 1px 3px 0px rgba(0, 0, 0, 0.35);
+  --shadow-sm:  0px 1px 3px 0px rgba(0, 0, 0, 0.35), 0px 1px 2px -1px rgba(0, 0, 0, 0.25);
+  --shadow:     0px 2px 6px 0px rgba(0, 0, 0, 0.38), 0px 1px 3px -1px rgba(0, 0, 0, 0.28);
+  --shadow-md:  0px 4px 10px 0px rgba(0, 0, 0, 0.40), 0px 2px 4px -1px rgba(0, 0, 0, 0.30);
+  --shadow-lg:  0px 8px 20px 0px rgba(0, 0, 0, 0.42), 0px 4px 6px -2px rgba(0, 0, 0, 0.32);
+  --shadow-xl:  0px 16px 32px 0px rgba(0, 0, 0, 0.45), 0px 8px 10px -4px rgba(0, 0, 0, 0.35);
+  --shadow-2xl: 0px 24px 48px 0px rgba(0, 0, 0, 0.50);
 }
 
 @layer base {
