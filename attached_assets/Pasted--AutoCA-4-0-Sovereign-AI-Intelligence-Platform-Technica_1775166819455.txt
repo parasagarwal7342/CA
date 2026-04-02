@@ -1,0 +1,140 @@
+# AutoCA 4.0 - Sovereign AI Intelligence Platform: Technical Dossier
+
+AutoCA 4.0 is a comprehensive, enterprise-grade financial intelligence platform designed to automate compliance, provide deep financial insights, and secure sovereign identity for consumers, businesses, and Chartered Accountants.
+
+---
+
+## 🏗 System Architecture
+
+### 1. Frontend: The Intelligence Interface
+- **Core:** [React 19](https://react.dev/) with [Vite](https://vitejs.dev/) for ultra-fast HMR and build performance.
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) with a custom design system focusing on **Intentional Variation** across portals.
+- **Animations:** [Framer Motion](https://www.framer.com/motion/) for fluid, hardware-accelerated transitions and immersive UI effects.
+- **Data Visualization:** [Recharts](https://recharts.org/) for high-fidelity financial charts (Area, Line, Bar, and Technical Stock charts).
+- **Icons:** [Lucide React](https://lucide.dev/) for a consistent, modern iconography set.
+- **Routing:** [React Router 7](https://reactrouter.com/) for complex, role-based navigation and protected routes.
+
+### 2. Backend: The Sovereign Core
+- **Server:** [Node.js](https://nodejs.org/) with [Express](https://expressjs.com/) in a refactored Controller-Route-Service architecture.
+- **Database:** [SQLite](https://www.sqlite.org/) for robust, relational data persistence with zero-configuration setup.
+- **Authentication:** [JWT (JSON Web Tokens)](https://jwt.io/) for secure, stateless session management.
+- **File Handling:** [Multer](https://github.com/expressjs/multer) for secure multi-part document uploads.
+- **AI Engine:** [Google Gemini-3-Flash-Preview](https://deepmind.google/technologies/gemini/) for high-speed document extraction and conversational intelligence.
+
+---
+
+## 💎 Core Platform Modules
+
+### 1. One-Click AI Filing (Consumer/Business)
+- **Autonomous Ingestion:** Supports PDF, PNG, JPG, and JPEG.
+- **Gemini Extraction:** Extracts `amount`, `gst_amount`, `category`, `date`, and `doc_type` (INVOICE, SALARY_SLIP, BANK_STATEMENT).
+- **Risk Engine:** Automatically flags documents with confidence < 80% or high amounts for manual CA review.
+- **Checklist System:** Dynamic document requirements based on the selected CA service.
+
+### 2. Expert Audit Panel (CA/Employee)
+- **Flagged Queue:** Real-time list of documents requiring expert oversight.
+- **Digital Signature:** CAs can "Sign & Approve" documents, anchoring the action to the blockchain trail.
+- **Document Linking:** Ability to link related documents (e.g., an Invoice to a Payment Receipt) for better auditability.
+- **Client Vault:** Centralized access to all client records and financial histories.
+
+### 3. Agentic AI Orchestrator
+- **Multi-Agent Simulation:** Orchestrates three specialized agents:
+    1. **LexPulse Agent:** Checks for regulatory changes affecting the task.
+    2. **Audit Agent:** Verifies data integrity and blockchain consistency.
+    3. **Tax Agent:** Suggests optimization strategies based on the current financial year.
+- **Context-Aware:** Agents have full access to the user's recent transactions and tax profile.
+
+### 4. Financial Hubs
+- **LexPulse Portal:** A high-end editorial feed for law updates (CBDT, GSTN, MCA) with impact scores (CRITICAL to LOW).
+- **Stock Market Terminal:** A dark-themed, data-dense portal with live technical charts and expert advisory from top-rated firms.
+- **Legal Advisory:** A prestige-themed portal for posting legal queries and receiving counsel from corporate/tax experts.
+
+### 5. Sovereign Security & Blockchain
+- **Biometric Simulation:** Fingerprint-based identity verification during login.
+- **Quantum Identity:** Generates unique `biometric_hash` and `quantum_key_id` for every user.
+- **Immutable Ledger:** Every "CREATE", "VIEW", or "SIGN" action is logged in the `blockchain_audit` table with a mock transaction hash.
+
+---
+
+## 📊 Detailed Data Model (SQLite Schema)
+
+| Table | Description | Key Columns |
+| :--- | :--- | :--- |
+| **`users`** | Identity & Roles | `id`, `tenant_id`, `email`, `role`, `biometric_hash`, `document_count` |
+| **`tenants`** | CA Firms (Multi-tenancy) | `id`, `name`, `subdomain`, `branding_color` |
+| **`documents`** | Central Document Vault | `id`, `status`, `metadata` (JSON), `confidence`, `risk_score`, `blockchain_hash` |
+| **`transactions`** | Extracted Ledger | `id`, `doc_id`, `type` (INCOME/EXPENSE), `amount`, `gst_amount`, `date` |
+| **`lexpulse_updates`** | Law/Regulatory Feed | `source`, `title`, `impact_score`, `affected_categories` (JSON) |
+| **`blockchain_audit`** | Immutable Action Log | `doc_id`, `action` (CREATE/SIGN/VIEW), `tx_hash`, `timestamp` |
+| **`user_profiles`** | Tax Deductions | `user_id`, `section_80c`, `section_80d`, `home_loan_interest` |
+| **`ca_services`** | Service Marketplace | `category`, `title`, `work_done` (JSON), `required_documents` (JSON) |
+| **`stock_market`** | Mock Market Data | `symbol`, `price`, `change_percent`, `market_cap` |
+| **`legal_queries`** | Legal Counseling | `user_id`, `title`, `description`, `status` (OPEN/RESOLVED) |
+
+---
+
+## 🔌 API Architecture (RESTful)
+
+### Authentication
+- `POST /api/auth/login`: Validates credentials and returns JWT + User metadata.
+
+### Documents & Transactions
+- `POST /api/documents/upload`: (Authenticated) Ingests file, runs Gemini AI, updates ledger.
+- `GET /api/documents/transactions`: Retrieves user's extracted transaction history.
+- `GET /api/compliance/summary`: Calculates Taxable Income, Estimated Tax, and Health Score.
+
+### CA & Audit
+- `GET /api/ca/flagged`: Returns all documents requiring CA intervention for the current tenant.
+- `POST /api/ca/review`: Approves or Rejects a document, updating the ledger.
+- `GET /api/blockchain/audit`: Fetches the immutable audit trail for the user/tenant.
+
+### AI & Agents
+- `POST /api/ai/chat`: Interactive chat with Gemini AI, seeded with user's financial context.
+- `POST /api/ai/agentic-task`: Triggers the 15-agent orchestration system for specific tasks.
+
+---
+
+## 📂 Project Structure
+
+```text
+ca 4.0/
+├── src/                      # FRONTEND SOURCE
+│   ├── components/           # Atomic UI (Button, Card, Badge, Layout)
+│   ├── pages/                # High-level Portals (Dashboard, StockMarket, LexPulse)
+│   ├── types/                # TypeScript Interfaces & Enums
+│   ├── lib/                  # Utilities (Currency formatting, CN helper)
+│   ├── App.tsx               # Root Component & Role-Based Router
+│   └── main.tsx              # Entry Point
+├── server/                   # BACKEND SOURCE (Modular)
+│   ├── routes/               # Express Route Definitions (Auth, Doc, CA, AI)
+│   ├── controllers/          # Business Logic & DB Handlers
+│   ├── middlewares/          # Auth, Security, Error Handling
+│   └── services/             # External Integrations (Gemini AI Service)
+├── server.ts                 # Express Server Bootloader & Vite Middleware
+├── database.ts               # SQLite Schema Definitions & Seeding Logic
+└── DETAILS.md                # This Technical Documentation
+```
+
+---
+
+## 🎨 Design Philosophy & Themes
+
+AutoCA 4.0 uses **Intentional Variation** to reduce cognitive fatigue and signify different portal "mindsets":
+- **Standard (Dashboard/Upload):** Clean, minimal, high-trust white/slate aesthetic.
+- **Editorial (LexPulse):** High-contrast typography, large headers, serif fonts for a "news" feel.
+- **Technical (Stock Market Hub):** Dark mode, emerald-on-black monospace fonts, high data density.
+- **Immersive (Neural Assistant):** Glassmorphic gradients, blur effects, atmospheric typography.
+- **Luxury (Legal Advisory):** Serif fonts, cream/gold accents, spacious layouts for prestige.
+
+---
+
+## 🚀 Development & Setup
+
+1. **Install:** `npm install`
+2. **Environment:** Create `.env` and add `GEMINI_API_KEY`.
+3. **Database:** On first run, `database.ts` will automatically create `autoca_v4.db` and seed it with demo accounts.
+4. **Run:** `npm run dev` (Starts both Express and Vite dev server).
+5. **Lint:** `npm run lint` (Uses `tsc` for type checking).
+
+---
+*AutoCA 4.0: Sovereign Intelligence. Engineered for the Future of Finance.*

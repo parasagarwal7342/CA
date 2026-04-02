@@ -1,22 +1,43 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AutoCA 4.0 Sovereign AI Intelligence Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: dashboard
+    description: Dashboard data
+  - name: documents
+    description: Document management
+  - name: compliance
+    description: Compliance and tax
+  - name: ca
+    description: CA audit panel
+  - name: blockchain
+    description: Blockchain audit
+  - name: lexpulse
+    description: Regulatory updates
+  - name: stocks
+    description: Stock market data
+  - name: legal
+    description: Legal advisory
+  - name: ai
+    description: AI assistant
+  - name: users
+    description: User management
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +45,843 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login and get JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get dashboard summary stats
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      summary: Get recent activity feed
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Recent activity list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /documents:
+    get:
+      operationId: getDocuments
+      tags: [documents]
+      summary: List all documents for user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Document list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Document"
+
+  /documents/transactions:
+    get:
+      operationId: getTransactions
+      tags: [documents]
+      summary: Get extracted transactions
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Transaction list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+
+  /compliance/summary:
+    get:
+      operationId: getComplianceSummary
+      tags: [compliance]
+      summary: Get compliance and tax summary
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Compliance summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComplianceSummary"
+
+  /ca/flagged:
+    get:
+      operationId: getFlaggedDocuments
+      tags: [ca]
+      summary: Get flagged documents for review
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Flagged documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FlaggedDocument"
+
+  /ca/clients:
+    get:
+      operationId: getClients
+      tags: [ca]
+      summary: Get all clients for CA
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Client list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Client"
+
+  /ca/review:
+    post:
+      operationId: reviewDocument
+      tags: [ca]
+      summary: Approve or reject a document
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewRequest"
+      responses:
+        "200":
+          description: Review result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewResponse"
+
+  /blockchain/audit:
+    get:
+      operationId: getBlockchainAudit
+      tags: [blockchain]
+      summary: Get immutable audit trail
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Audit trail
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuditEntry"
+
+  /lexpulse/updates:
+    get:
+      operationId: getLexPulseUpdates
+      tags: [lexpulse]
+      summary: Get regulatory updates
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Regulatory updates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LexPulseUpdate"
+
+  /stocks/market:
+    get:
+      operationId: getStockMarket
+      tags: [stocks]
+      summary: Get stock market data
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Stock market data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StockEntry"
+
+  /stocks/chart/{symbol}:
+    get:
+      operationId: getStockChart
+      tags: [stocks]
+      summary: Get chart data for a symbol
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Chart data points
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChartPoint"
+
+  /legal/queries:
+    get:
+      operationId: getLegalQueries
+      tags: [legal]
+      summary: Get legal queries for user
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Legal queries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LegalQuery"
+    post:
+      operationId: createLegalQuery
+      tags: [legal]
+      summary: Post a new legal query
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLegalQueryRequest"
+      responses:
+        "201":
+          description: Legal query created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LegalQuery"
+
+  /ai/chat:
+    post:
+      operationId: aiChat
+      tags: [ai]
+      summary: Chat with AI assistant
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiChatRequest"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChatResponse"
+
+  /ai/agentic-task:
+    post:
+      operationId: runAgenticTask
+      tags: [ai]
+      summary: Run multi-agent orchestration task
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgenticTaskRequest"
+      responses:
+        "200":
+          description: Agent task result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgenticTaskResponse"
+
+  /users:
+    get:
+      operationId: getUsers
+      tags: [users]
+      summary: Get all users (owner/firm only)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Users list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /users/profile:
+    get:
+      operationId: getUserProfile
+      tags: [users]
+      summary: Get user tax profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
     HealthStatus:
       type: object
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required: [error]
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required: [email, password]
+
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+      required: [token, user]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+          enum: [consumer, ca, firm, owner]
+        tenantId:
+          type: integer
+        tenantName:
+          type: string
+        documentCount:
+          type: integer
+        biometricHash:
+          type: string
+        quantumKeyId:
+          type: string
+        createdAt:
+          type: string
+      required: [id, email, role]
+
+    UserProfile:
+      type: object
+      properties:
+        userId:
+          type: integer
+        section80c:
+          type: number
+        section80d:
+          type: number
+        homeLoanInterest:
+          type: number
+        panNumber:
+          type: string
+        gstin:
+          type: string
+      required: [userId]
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        totalGst:
+          type: number
+        documentCount:
+          type: integer
+        pendingDocuments:
+          type: integer
+        complianceScore:
+          type: number
+        taxableIncome:
+          type: number
+        estimatedTax:
+          type: number
+        monthlyIncome:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthlyData"
+        monthlyExpenses:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthlyData"
+      required: [totalIncome, totalExpenses, documentCount, complianceScore]
+
+    MonthlyData:
+      type: object
+      properties:
+        month:
+          type: string
+        amount:
+          type: number
+      required: [month, amount]
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        action:
+          type: string
+        description:
+          type: string
+        timestamp:
+          type: string
+        type:
+          type: string
+          enum: [document, compliance, ai, blockchain, legal]
+      required: [id, action, description, timestamp, type]
+
+    Document:
+      type: object
+      properties:
+        id:
+          type: integer
+        filename:
+          type: string
+        docType:
+          type: string
+          enum: [INVOICE, SALARY_SLIP, BANK_STATEMENT, OTHER]
+        status:
+          type: string
+          enum: [PENDING, APPROVED, REJECTED, FLAGGED]
+        confidence:
+          type: number
+        riskScore:
+          type: number
+        amount:
+          type: number
+        gstAmount:
+          type: number
+        category:
+          type: string
+        date:
+          type: string
+        blockchainHash:
+          type: string
+        createdAt:
+          type: string
+      required: [id, filename, status]
+
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+        docId:
+          type: integer
+        type:
+          type: string
+          enum: [INCOME, EXPENSE]
+        amount:
+          type: number
+        gstAmount:
+          type: number
+        category:
+          type: string
+        date:
+          type: string
+        description:
+          type: string
+      required: [id, type, amount]
+
+    ComplianceSummary:
+      type: object
+      properties:
+        grossIncome:
+          type: number
+        totalDeductions:
+          type: number
+        taxableIncome:
+          type: number
+        estimatedTax:
+          type: number
+        healthScore:
+          type: number
+        section80c:
+          type: number
+        section80d:
+          type: number
+        homeLoanInterest:
+          type: number
+        gstLiability:
+          type: number
+        filingDeadline:
+          type: string
+        status:
+          type: string
+          enum: [ON_TRACK, AT_RISK, CRITICAL]
+      required: [grossIncome, taxableIncome, estimatedTax, healthScore, status]
+
+    FlaggedDocument:
+      type: object
+      properties:
+        id:
+          type: integer
+        filename:
+          type: string
+        clientName:
+          type: string
+        clientEmail:
+          type: string
+        docType:
+          type: string
+        confidence:
+          type: number
+        riskScore:
+          type: number
+        amount:
+          type: number
+        flagReason:
+          type: string
+        blockchainHash:
+          type: string
+        createdAt:
+          type: string
+      required: [id, filename, clientName, confidence, riskScore]
+
+    Client:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        documentCount:
+          type: integer
+        complianceScore:
+          type: number
+        lastActivity:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, pending]
+      required: [id, name, email]
+
+    ReviewRequest:
+      type: object
+      properties:
+        documentId:
+          type: integer
+        action:
+          type: string
+          enum: [approve, reject]
+        notes:
+          type: string
+      required: [documentId, action]
+
+    ReviewResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        documentId:
+          type: integer
+        status:
+          type: string
+        txHash:
+          type: string
+        message:
+          type: string
+      required: [success, documentId, status]
+
+    AuditEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        docId:
+          type: integer
+        action:
+          type: string
+          enum: [CREATE, VIEW, SIGN, APPROVE, REJECT]
+        performedBy:
+          type: string
+        txHash:
+          type: string
+        blockNumber:
+          type: integer
+        timestamp:
+          type: string
+      required: [id, action, performedBy, txHash, timestamp]
+
+    LexPulseUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+        source:
+          type: string
+          enum: [CBDT, GSTN, MCA, SEBI, RBI]
+        title:
+          type: string
+        summary:
+          type: string
+        impactScore:
+          type: string
+          enum: [CRITICAL, HIGH, MEDIUM, LOW]
+        affectedCategories:
+          type: array
+          items:
+            type: string
+        publishedAt:
+          type: string
+        url:
+          type: string
+      required: [id, source, title, impactScore, publishedAt]
+
+    StockEntry:
+      type: object
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+        change:
+          type: number
+        changePercent:
+          type: number
+        volume:
+          type: string
+        marketCap:
+          type: string
+        high52w:
+          type: number
+        low52w:
+          type: number
+        sector:
+          type: string
+      required: [symbol, name, price, change, changePercent]
+
+    ChartPoint:
+      type: object
+      properties:
+        time:
+          type: string
+        open:
+          type: number
+        high:
+          type: number
+        low:
+          type: number
+        close:
+          type: number
+        volume:
+          type: integer
+      required: [time, close]
+
+    LegalQuery:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [TAX, CORPORATE, GST, COMPLIANCE, PROPERTY, LABOUR]
+        status:
+          type: string
+          enum: [OPEN, IN_REVIEW, RESOLVED]
+        expertResponse:
+          type: string
+        expertName:
+          type: string
+        createdAt:
+          type: string
+        resolvedAt:
+          type: string
+      required: [id, title, description, status, createdAt]
+
+    CreateLegalQueryRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [TAX, CORPORATE, GST, COMPLIANCE, PROPERTY, LABOUR]
+      required: [title, description, category]
+
+    AiChatRequest:
+      type: object
+      properties:
+        message:
+          type: string
+        conversationId:
+          type: string
+      required: [message]
+
+    AiChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+        conversationId:
+          type: string
+        sources:
+          type: array
+          items:
+            type: string
+      required: [reply, conversationId]
+
+    AgenticTaskRequest:
+      type: object
+      properties:
+        task:
+          type: string
+        context:
+          type: string
+      required: [task]
+
+    AgenticTaskResponse:
+      type: object
+      properties:
+        taskId:
+          type: string
+        agents:
+          type: array
+          items:
+            $ref: "#/components/schemas/AgentResult"
+        summary:
+          type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+      required: [taskId, agents, summary]
+
+    AgentResult:
+      type: object
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+          enum: [running, completed, error]
+        output:
+          type: string
+        duration:
+          type: integer
+      required: [name, status, output]
