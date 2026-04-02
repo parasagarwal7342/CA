@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AutoCA 4.0 - Sovereign AI Intelligence Platform"
+version = "1.0.0"
+id = "artifacts/autoca"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19610
+
+[services.development]
+run = "pnpm --filter @workspace/autoca run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/autoca", "run", "build" ]
+publicDir = "artifacts/autoca/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19610"
+BASE_PATH = "/"
