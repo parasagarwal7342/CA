@@ -8,7 +8,7 @@ router.get("/stocks/market", requireAuth, async (req, res) => {
 });
 
 router.get("/stocks/chart/:symbol", requireAuth, async (req, res) => {
-  const { symbol } = req.params;
+  const symbol = req.params.symbol as string;
   res.json(generateChart(symbol));
 });
 
