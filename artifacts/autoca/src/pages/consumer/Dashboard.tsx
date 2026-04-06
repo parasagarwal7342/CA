@@ -23,10 +23,20 @@ export default function ConsumerDashboard() {
 
   return (
     <PortalLayout>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold text-foreground">Financial Intelligence</h1>
-          <p className="text-muted-foreground mt-1">Your sovereign wealth and compliance overview</p>
+      <div className="space-y-6 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-1"
+          >
+            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Financial Intelligence</h1>
+            <p className="text-slate-500 font-medium">Your sovereign wealth and compliance overview</p>
+          </motion.div>
+          
+          <div className="px-4 py-2 bg-emerald-50 border border-emerald-100 rounded-lg text-emerald-700 text-sm font-semibold shadow-sm">
+            Live Compliance Status: Optimal
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -46,7 +56,7 @@ export default function ConsumerDashboard() {
             title="Compliance Score"
             value={`${data.complianceScore}/100`}
             icon={<AlertTriangle className="h-5 w-5" />}
-            description="Status: Optimal"
+            description="Next review: Apr 15"
           />
           <StatCard
             title="Processed Documents"
@@ -57,9 +67,27 @@ export default function ConsumerDashboard() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-card border border-card-border rounded-xl p-6 shadow-sm">
-            <h3 className="text-lg font-semibold mb-6 text-card-foreground">Cash Flow Analysis</h3>
-            <div className="h-[300px]">
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="lg:col-span-2 bg-white border border-slate-200/60 rounded-xl p-6 shadow-sm relative overflow-hidden"
+          >
+            <div className="flex items-center justify-between mb-8">
+              <h3 className="text-lg font-bold text-slate-900 tracking-tight">Cash Flow Analysis</h3>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Income</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-destructive" />
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Expenses</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="h-[320px] -ml-4">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data.monthlyIncome?.map((inc, i) => ({
                   name: inc.month,
@@ -68,43 +96,74 @@ export default function ConsumerDashboard() {
                 })) || []}>
                   <defs>
                     <linearGradient id="colorIncome" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.15}/>
                       <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorExpenses" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--destructive))" stopOpacity={0.3}/>
+                      <stop offset="5%" stopColor="hsl(var(--destructive))" stopOpacity={0.15}/>
                       <stop offset="95%" stopColor="hsl(var(--destructive))" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: 'hsl(var(--muted-foreground))'}} />
-                  <YAxis axisLine={false} tickLine={false} tick={{fill: 'hsl(var(--muted-foreground))'}} tickFormatter={(value) => `₹${value/100000}L`} />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
-                    itemStyle={{ color: 'hsl(var(--card-foreground))' }}
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
+                  <XAxis 
+                    dataKey="name" 
+                    axisLine={false} 
+                    tickLine={false} 
+                    tick={{fill: '#94A3B8', fontSize: 11, fontWeight: 500}} 
                   />
-                  <Area type="monotone" dataKey="income" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorIncome)" strokeWidth={2} />
-                  <Area type="monotone" dataKey="expenses" stroke="hsl(var(--destructive))" fillOpacity={1} fill="url(#colorExpenses)" strokeWidth={2} />
+                  <YAxis 
+                    axisLine={false} 
+                    tickLine={false} 
+                    tick={{fill: '#94A3B8', fontSize: 10, fontWeight: 500}} 
+                    tickFormatter={(value) => `₹${value/100000}L`}
+                  />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: '#fff', 
+                      border: '1px solid #E2E8F0', 
+                      borderRadius: '8px', 
+                      boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                      padding: '8px 12px'
+                    }}
+                    itemStyle={{ fontWeight: 600, fontSize: '12px' }}
+                    labelStyle={{ color: '#94A3B8', fontWeight: 500, fontSize: '10px', textTransform: 'uppercase', marginBottom: '2px' }}
+                  />
+                  <Area type="monotone" dataKey="income" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorIncome)" strokeWidth={2.5} />
+                  <Area type="monotone" dataKey="expenses" stroke="hsl(var(--destructive))" fillOpacity={1} fill="url(#colorExpenses)" strokeWidth={2.5} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="bg-card border border-card-border rounded-xl p-6 shadow-sm">
-            <h3 className="text-lg font-semibold mb-6 text-card-foreground">Recent Intelligence</h3>
-            <div className="space-y-4">
-              {recentActivity.map((activity) => (
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bg-white border border-slate-200/60 rounded-xl p-6 shadow-sm"
+          >
+            <div className="flex items-center justify-between mb-8">
+              <h3 className="text-lg font-bold text-slate-900 tracking-tight">Recent Intelligence</h3>
+              <Activity className="h-4 w-4 text-slate-300" />
+            </div>
+            
+            <div className="space-y-6">
+              {recentActivity.map((activity, idx) => (
                 <div key={activity.id} className="flex items-start gap-4">
-                  <div className="w-2 h-2 mt-2 rounded-full bg-primary shrink-0" />
+                  <div className="w-1.5 h-1.5 mt-2 rounded-full bg-primary shrink-0" />
                   <div>
-                    <p className="text-sm font-medium text-card-foreground">{activity.action}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{activity.description}</p>
-                    <p className="text-[10px] text-muted-foreground/60 mt-1">{activity.timestamp}</p>
+                    <p className="text-sm font-bold text-slate-900 leading-tight mb-1">{activity.action}</p>
+                    <p className="text-xs text-slate-500 font-medium leading-relaxed">{activity.description}</p>
+                    <div className="flex items-center gap-2 mt-2">
+                      <span className="text-[9px] font-bold text-primary/70 uppercase tracking-wider px-1.5 py-0.5 rounded bg-primary/5">
+                        {activity.type || 'system'}
+                      </span>
+                      <span className="text-[9px] text-slate-400 font-medium uppercase">{activity.timestamp}</span>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </PortalLayout>

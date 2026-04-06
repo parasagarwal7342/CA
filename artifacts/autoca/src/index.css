@@ -91,12 +91,12 @@
   --card-border: 220 18% 90%;
 
   /* Sidebar — dignified royal navy (lighter than pitch black) */
-  --sidebar: 218 58% 20%;
+  --sidebar: 231 63% 11%; /* #0A0F2C */
   --sidebar-foreground: 43 55% 88%;
-  --sidebar-border: 218 50% 28%;
+  --sidebar-border: 231 50% 18%;
   --sidebar-primary: 43 80% 45%;
   --sidebar-primary-foreground: 218 65% 10%;
-  --sidebar-accent: 218 52% 28%;
+  --sidebar-accent: 231 52% 18%;
   --sidebar-accent-foreground: 43 60% 90%;
   --sidebar-ring: 43 80% 45%;
 

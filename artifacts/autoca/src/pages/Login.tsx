@@ -71,85 +71,104 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex selection:bg-primary/30">
       {/* LEFT PANEL — Royal Navy brand panel */}
       <div
-        className="hidden lg:flex flex-col justify-between w-[46%] p-12 relative overflow-hidden"
-        style={{ background: "linear-gradient(145deg, #172E5A 0%, #1a3a6e 60%, #1e3f7a 100%)" }}
+        className="hidden lg:flex flex-col justify-between w-[46%] p-16 relative overflow-hidden"
+        style={{ background: "hsl(var(--sidebar))" }}
       >
-        {/* Subtle geometric background pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-96 h-96 rounded-full border border-amber-400/40 -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute top-0 right-0 w-72 h-72 rounded-full border border-amber-400/30 -translate-y-1/3 translate-x-1/3" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full border border-purple-400/30 translate-y-1/2 -translate-x-1/3" />
-          <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full border border-purple-400/20 translate-y-1/3 -translate-x-1/4" />
+        {/* Advanced geometric background pattern */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.div 
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: 60, ease: "linear" }}
+            className="absolute -top-[20%] -right-[20%] w-[800px] h-[800px] rounded-[30%] border border-primary/5 bg-primary/[0.02]" 
+          />
+          <motion.div 
+            animate={{ rotate: -360 }}
+            transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
+            className="absolute -bottom-[10%] -left-[10%] w-[600px] h-[600px] rounded-[40%] border border-primary/5 bg-primary/[0.01]" 
+          />
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full"
+            className="absolute inset-0 opacity-20"
             style={{
-              backgroundImage: "radial-gradient(circle at 2px 2px, rgba(201,162,39,0.08) 1px, transparent 0)",
-              backgroundSize: "40px 40px",
+              backgroundImage: "radial-gradient(circle at 2px 2px, hsl(var(--primary)) 1px, transparent 0)",
+              backgroundSize: "48px 48px",
             }}
           />
         </div>
 
         {/* Logo */}
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-2">
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative z-10"
+        >
+          <div className="flex items-center gap-4 mb-3">
             <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center"
-              style={{ background: "rgba(201,162,39,0.15)", border: "1.5px solid rgba(201,162,39,0.4)" }}
+              className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl shadow-black/40"
+              style={{ background: "rgba(201,162,39,0.1)", border: "1.5px solid rgba(201,162,39,0.3)" }}
             >
-              <Shield className="w-6 h-6" style={{ color: "#C9A227" }} />
+              <Shield className="w-8 h-8" style={{ color: "hsl(var(--primary))" }} />
             </div>
-            <div>
-              <span className="text-white text-xl font-bold tracking-tight">AutoCA</span>
-              <span className="ml-1.5 text-lg font-bold" style={{ color: "#C9A227" }}>4.0</span>
+            <div className="flex flex-col">
+              <div className="flex items-baseline gap-2">
+                <span className="text-white text-3xl font-black tracking-tight">AutoCA</span>
+                <span className="text-2xl font-black" style={{ color: "hsl(var(--primary))" }}>4.0</span>
+              </div>
+              <p className="text-[11px] tracking-[0.3em] uppercase font-black opacity-60" style={{ color: "hsl(var(--primary))" }}>
+                Sovereign Intelligence
+              </p>
             </div>
           </div>
-          <p className="text-xs tracking-widest uppercase mt-1" style={{ color: "rgba(201,162,39,0.7)" }}>
-            Sovereign Financial Intelligence
-          </p>
-        </div>
+        </motion.div>
 
         {/* Features */}
-        <div className="relative z-10 space-y-6">
+        <div className="relative z-10 space-y-10 pl-4">
           {FEATURES.map((f, i) => (
             <motion.div
               key={f.label}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: i * 0.12 + 0.2 }}
-              className="flex items-start gap-4"
+              transition={{ delay: i * 0.15 + 0.3 }}
+              className="flex items-center gap-6 group cursor-default"
             >
               <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                style={{ background: "rgba(201,162,39,0.12)", border: "1px solid rgba(201,162,39,0.25)" }}
+                className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20"
+                style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
               >
-                <f.icon className="w-5 h-5" style={{ color: "#C9A227" }} />
+                <f.icon className="w-6 h-6 text-primary/80 group-hover:text-primary transition-colors" />
               </div>
               <div>
-                <p className="text-white font-semibold text-sm">{f.label}</p>
-                <p className="text-sm mt-0.5" style={{ color: "rgba(255,255,255,0.55)" }}>{f.desc}</p>
+                <p className="text-white font-black text-lg leading-none mb-2">{f.label}</p>
+                <p className="text-sm font-medium opacity-50" style={{ color: "white" }}>{f.desc}</p>
               </div>
             </motion.div>
           ))}
         </div>
 
         {/* Bottom badge */}
-        <div className="relative z-10">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          className="relative z-10"
+        >
           <div
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs"
-            style={{ background: "rgba(201,162,39,0.1)", border: "1px solid rgba(201,162,39,0.2)", color: "rgba(201,162,39,0.85)" }}
+            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest"
+            style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.3)" }}
           >
-            <Lock className="w-3 h-3" />
+            <Lock className="w-3.5 h-3.5" />
             <span>256-bit Quantum-grade Encryption</span>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* RIGHT PANEL — Login form on white */}
-      <div className="flex-1 flex items-center justify-center bg-background px-6 py-12">
+      <div className="flex-1 flex items-center justify-center bg-[#F8F9FC] px-10 py-16">
         <div className="w-full max-w-sm">
+
+
 
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-2 mb-10">
@@ -290,45 +309,36 @@ export default function Login() {
             </AnimatePresence>
 
             {/* Demo quick-access */}
-            <div className="mt-8 pt-6 border-t border-border">
-              <p className="text-xs font-medium text-muted-foreground mb-3 text-center uppercase tracking-wide">
+            <div className="mt-8 pt-6 border-t border-slate-200">
+              <p className="text-[10px] font-bold text-slate-400 mb-4 text-center uppercase tracking-[0.15em]">
                 Quick Demo Access
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-3">
                 {DEMO_USERS.map(u => (
                   <button
                     key={u.role}
                     onClick={() => handleDemoClick(u)}
                     disabled={isLoading}
-                    className="text-left px-3 py-2.5 rounded-lg border transition-all text-xs font-medium group disabled:opacity-50"
+                    className="text-left px-4 py-3 rounded-xl border transition-all duration-200 disabled:opacity-50 hover:shadow-md hover:-translate-y-0.5"
                     style={{
-                      borderColor: "hsl(220,18%,88%)",
+                      borderColor: "#E2E8F0",
                       background: "white",
-                      color: "hsl(218,65%,14%)",
-                    }}
-                    onMouseEnter={e => {
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(43,80%,42%)";
-                      (e.currentTarget as HTMLButtonElement).style.background = "hsl(43,80%,42%,0.05)";
-                    }}
-                    onMouseLeave={e => {
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = "hsl(220,18%,88%)";
-                      (e.currentTarget as HTMLButtonElement).style.background = "white";
                     }}
                   >
                     <span
                       className="block text-xs font-bold mb-0.5"
-                      style={{ color: "hsl(218,58%,25%)" }}
+                      style={{ color: "#1e293b" }}
                     >
                       {u.label}
                     </span>
-                    <span className="text-muted-foreground font-normal truncate block">{u.email}</span>
+                    <span className="text-[10px] text-slate-400 font-medium truncate block">{u.email}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            <p className="mt-6 text-center text-xs text-muted-foreground flex items-center justify-center gap-1">
-              <Zap className="w-3 h-3 text-amber-500" />
+            <p className="mt-8 text-center text-[10px] text-slate-400 font-medium flex items-center justify-center gap-1.5">
+              <span className="text-amber-500">✦</span>
               Secured by AutoCA Sovereign Network
             </p>
           </motion.div>
